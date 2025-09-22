@@ -1,79 +1,59 @@
 import React, { useState } from "react";
-import { View, Text, Button, Alert, Modal, Pressable, StyleSheet } from "react-native";
+import { View, Text, Button, Alert, Modal, StyleSheet, TouchableOpacity } from "react-native";
 import CustomModal from "./CustomModal";
 
 export default function App() {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [customVisible, setCustomVisible] = useState(false);
+  const [basicModalVisible, setBasicModalVisible] = useState(false);
+  const [customModalVisible, setCustomModalVisible] = useState(false);
 
   return (
     <View style={styles.container}>
-      {/* Botón que dispara Alert */}
+      <Text style={styles.title}>Alert vs Modal</Text>
+      <Text style={styles.subtitle}>Ejemplo comparativo</Text>
+
+      {/* Alert */}
       <Button
         title="Mostrar Alert"
+        color="#FF3B30"
         onPress={() =>
-          Alert.alert("Alerta!", "Soy un Alert nativo", [
+          Alert.alert("Alerta del sistema", "Soy un Alert", [
             { text: "Cancelar", style: "cancel" },
             { text: "Aceptar", onPress: () => console.log("Aceptado!") },
           ])
         }
       />
 
-      {/* Botón que abre un Modal simple */}
-      <Button title="Mostrar Modal" onPress={() => setModalVisible(true)} />
-
-      {/* Botón que abre tu Modal reutilizable */}
-      <Button title="Mostrar CustomModal" onPress={() => setCustomVisible(true)} />
-
-      {/* Modal simple */}
-      <Modal
-        visible={modalVisible}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setModalVisible(false)}
-      >
+      {/* Modal básico */}
+      <View style={{ marginTop: 20 }}>
+        <Button title="Mostrar Modal Básico" color="#007AFF" onPress={() => setBasicModalVisible(true)} />
+      </View>
+      <Modal visible={basicModalVisible} transparent animationType="fade">
         <View style={styles.overlay}>
-          <View style={styles.modalContent}>
-            <Text>Este es un Modal básico 🎉</Text>
-            <Pressable style={styles.button} onPress={() => setModalVisible(false)}>
-              <Text style={{ color: "white" }}>Cerrar</Text>
-            </Pressable>
+          <View style={styles.basicModal}>
+            <Text style={styles.basicText}>Este es un Modal básico</Text>
+            <TouchableOpacity style={styles.basicButton} onPress={() => setBasicModalVisible(false)}>
+              <Text style={styles.basicButtonText}>Cerrar</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>
 
-      {/* Modal reutilizable */}
-      <CustomModal visible={customVisible} onClose={() => setCustomVisible(false)}>
-        <Text style={{ fontSize: 16, marginBottom: 10 }}>
-          Soy un Modal Reutilizable con animación 💜
-        </Text>
-        <Pressable style={styles.button} onPress={() => setCustomVisible(false)}>
-          <Text style={{ color: "white" }}>Cerrar</Text>
-        </Pressable>
-      </CustomModal>
+      {/* Modal personalizado */}
+      <View style={{ marginTop: 20 }}>
+        <Button title="Mostrar CustomModal" color="#34C759" onPress={() => setCustomModalVisible(true)} />
+      </View>
+      <CustomModal visible={customModalVisible} onClose={() => setCustomModalVisible(false)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", alignItems: "center" },
-  overlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalContent: {
-    backgroundColor: "white",
-    padding: 20,
-    borderRadius: 15,
-    width: 250,
-    alignItems: "center",
-  },
-  button: {
-    marginTop: 15,
-    backgroundColor: "blue",
-    padding: 10,
-    borderRadius: 10,
-  },
+  container: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#f2f2f7" },
+  title: { fontSize: 24, fontWeight: "bold", marginBottom: 6 },
+  subtitle: { fontSize: 16, color: "#666", marginBottom: 30 },
+  overlay: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "rgba(0,0,0,0.5)" },
+  basicModal: { backgroundColor: "white", padding: 25, borderRadius: 10, alignItems: "center", width: 250 },
+  basicText: { fontSize: 16, marginBottom: 15, textAlign: "center" },
+  basicButton: { backgroundColor: "#007AFF", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 6 },
+  basicButtonText: { color: "white", fontWeight: "bold" },
 });
